@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Templos del Fútbol Colombiano | FPC</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <nav class="nav-premium">
+            <div class="logo">
+                <i class="fa-solid fa-stadium text-gold"></i> TEMPLOS <span class="gold">FPC</span>
+            </div>
+            <div class="tagline">Enciclopedia Interactiva de las Sedes del Balompié Nacional</div>
+        </nav>
+    </header>
+
+    <main class="stadium-explorer">
+        
+        <aside class="stadium-sidebar">
+            <h2 class="sidebar-title"><i class="fa-solid fa-sliders"></i> Filtrar por Región</h2>
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterRegion('all')">Todos</button>
+                <button class="filter-btn" onclick="filterRegion('interior')">Interior</button>
+                <button class="filter-btn" onclick="filterRegion('paisa')">Cafetero/Paisa</button>
+                <button class="filter-btn" onclick="filterRegion('costa')">Caribe</button>
+                <button class="filter-btn" onclick="filterRegion('pacifico')">Pacífico</button>
+            </div>
+
+            <h2 class="sidebar-title margin-top"><i class="fa-solid fa-list"></i> Selecciona un Estadio</h2>
+            <div class="stadium-grid">
+                
+                <button class="thumb-btn active" data-region="interior" onclick="showStadium('campin')">
+                    <img src="img/Estadio Nemesio Camacho El Campín.jpg" alt="El Campín">
+                    <span>El Campín</span>
+                </button>
+                <button class="thumb-btn" data-region="interior" onclick="showStadium('techo')">
+                    <img src="img/Estadio Metropolitano de Techo.jpg" alt="Techo">
+                    <span>Techo</span>
+                </button>
+                <button class="thumb-btn" data-region="interior" onclick="showStadium('alfonso-lopez')">
+                    <img src="img/Estadio Alfonso López.jpg" alt="Alfonso López">
+                    <span>Alfonso López</span>
+                </button>
+                <button class="thumb-btn" data-region="interior" onclick="showStadium('general-santander')">
+                    <img src="img/Estadio General Santander.jpg" alt="General Santander">
+                    <span>Gral. Santander</span>
+                </button>
+                <button class="thumb-btn" data-region="interior" onclick="showStadium('daniel-villa')">
+                    <img src="img/Estadio Daniel Villa Zapata.jpg" alt="Daniel Villa">
+                    <span>Villa Zapata</span>
+                </button>
+                <button class="thumb-btn" data-region="interior" onclick="showStadium('murillo-toro')">
+                    <img src="img/Estadio Manuel Murillo Toro.jpg" alt="Murillo Toro">
+                    <span>Murillo Toro</span>
+                </button>
+                <button class="thumb-btn" data-region="interior" onclick="showStadium('independencia')">
+                    <img src="img/Estadio Independencia.jpg" alt="Independencia">
+                    <span>Independencia</span>
+                </button>
+                <button class="thumb-btn" data-region="interior" onclick="showStadium('plazas-alcid')">
+                    <img src="img/Estadio Guillermo Plazas Alcid.jpg" alt="Plazas Alcid">
+                    <span>Plazas Alcid</span>
+                </button>
+                <button class="thumb-btn" data-region="interior" onclick="showStadium('bello-horizonte')">
+                    <img src="img/Estadio Bello Horizonte - Rey Pelé.jpg" alt="Bello Horizonte">
+                    <span>Rey Pelé</span>
+                </button>
+
+                <button class="thumb-btn" data-region="paisa" onclick="showStadium('atanasio')">
+                    <img src="img/Estadio Atanasio Girardot.jpg" alt="Atanasio">
+                    <span>Atanasio G.</span>
+                </button>
+                <button class="thumb-btn" data-region="paisa" onclick="showStadium('ditaires')">
+                    <img src="img/Estadio Ditaires.jpg" alt="Ditaires">
+                    <span>Ditaires</span>
+                </button>
+                <button class="thumb-btn" data-region="paisa" onclick="showStadium('polideportivo')">
+                    <img src="img/Estadio Polideportivo Sur.jpg" alt="Polideportivo Sur">
+                    <span>Polideportivo</span>
+                </button>
+                <button class="thumb-btn" data-region="paisa" onclick="showStadium('palogrande')">
+                    <img src="img/Estadio Palogrande.jpg" alt="Palogrande">
+                    <span>Palogrande</span>
+                </button>
+                <button class="thumb-btn" data-region="paisa" onclick="showStadium('hernan-ramirez')">
+                    <img src="img/Estadio Hernán Ramírez Villegas.jpg" alt="Hernán Ramírez">
+                    <span>H. Ramírez V.</span>
+                </button>
+                <button class="thumb-btn" data-region="paisa" onclick="showStadium('centenario')">
+                    <img src="img/Estadio Centenario.jpg" alt="Centenario">
+                    <span>Centenario</span>
+                </button>
+
+                <button class="thumb-btn" data-region="costa" onclick="showStadium('metropolitano')">
+                    <img src="img/Estadio Metropolitano Roberto Meléndez.jpg" alt="Metropolitano">
+                    <span>Metropolitano</span>
+                </button>
+                <button class="thumb-btn" data-region="costa" onclick="showStadium('romelio')">
+                    <img src="img/Estadio Romelio Martínez.jpg" alt="Romelio">
+                    <span>Romelio M.</span>
+                </button>
+                <button class="thumb-btn" data-region="costa" onclick="showStadium('jaime-moron')">
+                    <img src="img/Estadio Jaime Morón León.jpg" alt="Jaime Morón">
+                    <span>Jaime Morón</span>
+                </button>
+                <button class="thumb-btn" data-region="costa" onclick="showStadium('armando-maestre')">
+                    <img src="img/Estadio Armando Maestre Pavajeau.jpg" alt="Armando Maestre">
+                    <span>A. Maestre</span>
+                </button>
+                <button class="thumb-btn" data-region="costa" onclick="showStadium('jaraguay')">
+                    <img src="img/Estadio Jaraguay.jpg" alt="Jaraguay">
+                    <span>Jaraguay</span>
+                </button>
+                <button class="thumb-btn" data-region="costa" onclick="showStadium('sierra-nevada')">
+                    <img src="img/Estadio Sierra Nevada.jpg" alt="Sierra Nevada">
+                    <span>Sierra Nevada</span>
+                </button>
+
+                <button class="thumb-btn" data-region="pacifico" onclick="showStadium('pascual')">
+                    <img src="img/Estadio Olímpico Pascual Guerrero.jpg" alt="Pascual Guerrero">
+                    <span>Pascual G.</span>
+                </button>
+                <button class="thumb-btn" data-region="pacifico" onclick="showStadium('depor-cali')">
+                    <img src="img/Estadio Deportivo Cali.jpg" alt="Deportivo Cali">
+                    <span>Deportivo Cali</span>
+                </button>
+                <button class="thumb-btn" data-region="pacifico" onclick="showStadium('libertad')">
+                    <img src="img/Estadio Departamental Libertad.jpg" alt="Libertad">
+                    <span>Dptal. Libertad</span>
+                </button>
+                <button class="thumb-btn" data-region="pacifico" onclick="showStadium('ipiales')">
+                    <img src="img/Estadio Municipal de Ipiales.jpg" alt="Ipiales">
+                    <span>Muni. Ipiales</span>
+                </button>
+
+            </div>
+        </aside>
+
+        <section class="stadium-display">
+            
+            <article id="campin" class="stadium-detail active">
+                <div class="hero-stadium" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), #0a0e12), url('img/Estadio Nemesio Camacho El Campín.jpg');">
+                    <div class="hero-text">
+                        <span class="badge badge-interior">Bogotá D.C.</span>
+                        <h1>Estadio Nemesio Camacho "El Campín"</h1>
+                        <p class="summary">El gran templo de la capital de la República.</p>
+                    </div>
+                </div>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3><i class="fa-solid fa-history text-gold"></i> Historia</h3>
+                        <p>Inaugurado en 1938 para albergar los Juegos Bolivarianos. Los terrenos fueron una donación del ilustre Nemesio Camacho, figura clave de la historia de la ciudad.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3><i class="fa-solid fa-users text-gold"></i> Capacidad y Locales</h3>
+                        <p><strong>Capacidad:</strong> 36.343 espectadores.<br><strong>Equipos Locales:</strong> Millonarios F.C. e Independiente Santa Fe.<br><strong>Hinchadas:</strong> Comandos Azules, Blue Rain y Guardia Albi-Roja Sur.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3><i class="fa-solid fa-clock-rotate-left text-gold"></i> El Pasado y Remodelaciones</h3>
+                        <p><strong>Antes jugaron:</strong> Universidad Nacional, Chicó F.C., La Equidad y Fortaleza.<br><strong>Reformas:</strong> 1968, Copa América 2001 y Mundial Sub-20 de 2011. Su estado actual es impecable.</p>
+                    </div>
+                    <div class="info-card gold-card">
+                        <h3><i class="fa-solid fa-lightbulb text-gold"></i> Dato Curioso</h3>
+                        <p>Fue el fortín invencible donde la Selección Colombia masculina logró su primera clasificación a una Copa del Mundo para el mundial de Chile 1962.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article id="atanasio" class="stadium-detail">
+                <div class="hero-stadium" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), #0a0e12), url('img/Estadio Atanasio Girardot.jpg');">
+                    <div class="hero-text">
+                        <span class="badge badge-paisa">Medellín</span>
+                        <h1>Estadio Atanasio Girardot</h1>
+                        <p class="summary">El epicentro de la cultura y el fervor paisa.</p>
+                    </div>
+                </div>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3><i class="fa-solid fa-history text-gold"></i> Historia</h3>
+                        <p>Abrió sus puertas oficialmente en marzo de 1953. Lleva su nombre en honor al prócer de la independencia Atanasio Girardot.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3><i class="fa-solid fa-users text-gold"></i> Capacidad y Locales</h3>
+                        <p><strong>Capacidad:</strong> 44.826 hinchas.<br><strong>Equipos Locales:</strong> Atlético Nacional e Independiente Medellín.<br><strong>Hinchadas:</strong> Los Del Sur y Rexixtenxia Norte.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3><i class="fa-solid fa-clock-rotate-left text-gold"></i> El Pasado y Remodelaciones</h3>
+                        <p><strong>Antes jugaron:</strong> Deportivo Huracán y combinados antioqueños de la época dorada.<br><strong>Reformas:</strong> Modernización radical para el Mundial Sub-20 en 2011. Presenta un estado de mantenimiento óptimo.</p>
+                    </div>
+                    <div class="info-card gold-card">
+                        <h3><i class="fa-solid fa-lightbulb text-gold"></i> Dato Curioso</h3>
+                        <p>Es el corazón de uno de los complejos deportivos urbanos más grandes, integrados y premiados de toda Sudamérica.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article id="metropolitano" class="stadium-detail">
+                <div class="hero-stadium" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), #0a0e12), url('img/Estadio Metropolitano Roberto Meléndez.jpg');">
+                    <div class="hero-text">
+                        <span class="badge badge-costa">Barranquilla</span>
+                        <h1>Estadio Metropolitano Roberto Meléndez</h1>
+                        <p class="summary">La legendaria e imbatible casa oficial de la Selección.</p>
+                    </div>
+                </div>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3><i class="fa-solid fa-history text-gold"></i> Historia</h3>
+                        <p>Inaugurado en mayo de 1986 para dotar a la arenosa de un aforo monumental que reemplazara al antiguo Romelio Martínez.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3><i class="fa-solid fa-users text-gold"></i> Capacidad y Locales</h3>
+                        <p><strong>Capacidad:</strong> 46.692 espectadores.<br><strong>Equipos Locales:</strong> Junior de Barranquilla y la Selección Colombia Mayor.<br><strong>Hinchadas:</strong> Frente Rojiblanco Sur y La Banda de Los Kuervos.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3><i class="fa-solid fa-clock-rotate-left text-gold"></i> El Pasado y Remodelaciones</h3>
+                        <p><strong>Antes jugaron:</strong> Unicosta en los años 90.<br><strong>Reformas:</strong> Reestructuración de silletería en 2011 e iluminación LED de estándar FIFA instalada recientemente.</p>
+                    </div>
+                    <div class="info-card gold-card">
+                        <h3><i class="fa-solid fa-lightbulb text-gold"></i> Dato Curioso</h3>
+                        <p>Fue bautizado originalmente como Estadio Metropolitano, pero en 1991 se le asignó el nombre del mítico jugador Roberto Meléndez.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article id="pascual" class="stadium-detail">
+                <div class="hero-stadium" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), #0a0e12), url('img/Estadio Olímpico Pascual Guerrero.jpg');">
+                    <div class="hero-text">
+                        <span class="badge badge-pacifico">Cali</span>
+                        <h1>Estadio Olímpico Pascual Guerrero</h1>
+                        <p class="summary">El templo de San Fernando, donde se cruzan la salsa y el gol.</p>
+                    </div>
+                </div>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3><i class="fa-solid fa-history text-gold"></i> Historia</h3>
+                        <p>Inaugurado en 1937. Se construyó gracias al esfuerzo y empuje del poeta y político vallecaucano Pascual Guerrero.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3><i class="fa-solid fa-users text-gold"></i> Capacidad y Locales</h3>
+                        <p><strong>Capacidad:</strong> 37.899 fanáticos.<br><strong>Equipos Locales:</strong> América de Cali, Atlético F.C. y Boca Juniors de Cali.<br><strong>Hinchadas:</strong> Barón Rojo Sur.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3><i class="fa-solid fa-clock-rotate-left text-gold"></i> El Pasado y Remodelaciones</h3>
+                        <p><strong>Antes jugaron:</strong> Deportivo Cali actuó como local aquí durante más de seis décadas.<br><strong>Reformas:</strong> Juegos Panamericanos 1971, Mundial 2011 y adición de modernos palcos en 2021.</p>
+                    </div>
+                    <div class="info-card gold-card">
+                        <h3><i class="fa-solid fa-lightbulb text-gold"></i> Dato Curioso</h3>
+                        <p>Es internacionalmente conocido como el "Estadio de la Salsa" por albergar los históricos conciertos de la Feria de Cali.</p>
+                    </div>
+                </div>
+            </article>
+
+            </section>
+    </main>
+
+    <script>
+        function showStadium(stadiumId) {
+            document.querySelectorAll('.stadium-detail').forEach(detail => {
+                detail.classList.remove('active');
+            });
+            document.querySelectorAll('.thumb-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            const targetStadium = document.getElementById(stadiumId);
+            if(targetStadium) {
+                targetStadium.classList.add('active');
+            }
+            event.currentTarget.classList.add('active');
+        }
+
+        function filterRegion(region) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+
+            document.querySelectorAll('.thumb-btn').forEach(thumb => {
+                if (region === 'all' || thumb.getAttribute('data-region') === region) {
+                    thumb.style.display = 'flex';
+                } else {
+                    thumb.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
